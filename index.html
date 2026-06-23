@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weatherline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sky min-h-screen text-slate-100 flex items-center justify-center p-4 sm:p-6">
+
+  <main class="w-full max-w-md">
+
+    <!-- Search Button -->
+    <form id="search-form" class="flex gap-2 mb-6">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Search for a city…"
+        class="flex-1 glass rounded-xl px-4 py-3 text-sm placeholder-slate-400 outline-none focus:ring-2 focus:ring-sky-400/60"
+        autocomplete="off"
+      />
+      <button
+        id="search-btn"
+        type="submit"
+        class="glass rounded-xl px-4 py-3 text-sm font-medium text-sky-300 hover:text-sky-200 hover:border-sky-400/40 transition"
+      >
+        Search
+      </button>
+    </form>
+
+    <!-- Main card -->
+    <section class="glass rounded-3xl p-6 sm:p-8 mb-5">
+
+      
+      <div class="flex items-start justify-between mb-2">
+        <div>
+          <h1 id="city-name" class="text-xl font-semibold">Dehradun</h1>
+          <p id="date-time" class="text-xs text-slate-400 mt-0.5">Friday, 19 June — 2:14 PM</p>
+        </div>
+        <span id="condition-tag" class="text-xs uppercase tracking-wide text-sky-300 glass rounded-full px-3 py-1">
+          Loading
+        </span>
+      </div>
+
+      
+      <div class="flex items-center justify-between mt-6">
+        <div>
+          <p id="temperature" class="font-display text-7xl leading-none">--°</p>
+          <p id="description" class="text-sm text-slate-400 mt-1">Fetching conditions…</p>
+        </div>
+        
+        <div id="weather-icon" class="text-5xl">⛅</div>
+      </div>
+
+      
+      <div class="flex gap-4 mt-6 text-sm text-slate-400">
+        <p>Feels like <span id="feels-like" class="text-slate-200">--°</span></p>
+        <p>H: <span id="temp-high" class="text-slate-200">--°</span></p>
+        <p>L: <span id="temp-low" class="text-slate-200">--°</span></p>
+      </div>
+    </section>
+
+    
+    <section class="grid grid-cols-2 gap-3 mb-5">
+      <div class="glass rounded-2xl p-4">
+        <p class="text-xs text-slate-400 mb-1">Humidity</p>
+        <p id="humidity" class="text-lg font-semibold">--%</p>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <p class="text-xs text-slate-400 mb-1">Wind</p>
+        <p id="wind-speed" class="text-lg font-semibold">-- km/h</p>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <p class="text-xs text-slate-400 mb-1">UV Index</p>
+        <p id="uv-index" class="text-lg font-semibold">--</p>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <p class="text-xs text-slate-400 mb-1">Visibility</p>
+        <p id="visibility" class="text-lg font-semibold">-- km</p>
+      </div>
+    </section>
+
+    
+    <section class="glass rounded-2xl p-4 mb-5">
+      <p class="text-xs text-slate-400 mb-3">Next hours</p>
+      <div id="hourly-forecast" class="flex justify-between text-center">
+        
+        <div class="hourly-item flex flex-col items-center gap-1">
+          <span class="text-xs text-slate-400">Now</span>
+          <span class="text-lg">☀️</span>
+          <span class="text-sm font-medium">--°</span>
+        </div>
+        <div class="hourly-item flex flex-col items-center gap-1">
+          <span class="text-xs text-slate-400">3PM</span>
+          <span class="text-lg">⛅</span>
+          <span class="text-sm font-medium">--°</span>
+        </div>
+        <div class="hourly-item flex flex-col items-center gap-1">
+          <span class="text-xs text-slate-400">4PM</span>
+          <span class="text-lg">🌥️</span>
+          <span class="text-sm font-medium">--°</span>
+        </div>
+        <div class="hourly-item flex flex-col items-center gap-1">
+          <span class="text-xs text-slate-400">5PM</span>
+          <span class="text-lg">🌦️</span>
+          <span class="text-sm font-medium">--°</span>
+        </div>
+        <div class="hourly-item flex flex-col items-center gap-1">
+          <span class="text-xs text-slate-400">6PM</span>
+          <span class="text-lg">🌧️</span>
+          <span class="text-sm font-medium">--°</span>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="glass rounded-2xl p-4">
+      <p class="text-xs text-slate-400 mb-3">5-day forecast</p>
+      <ul id="daily-forecast" class="divide-y divide-slate-700/40">
+        
+        <li class="flex items-center justify-between py-2 text-sm">
+          <span class="text-slate-300 w-16">Today</span>
+          <span class="text-lg">⛅</span>
+          <span class="text-slate-400 w-24 text-right">--° / --°</span>
+        </li>
+        <li class="flex items-center justify-between py-2 text-sm">
+          <span class="text-slate-300 w-16">Sat</span>
+          <span class="text-lg">🌧️</span>
+          <span class="text-slate-400 w-24 text-right">--° / --°</span>
+        </li>
+        <li class="flex items-center justify-between py-2 text-sm">
+          <span class="text-slate-300 w-16">Sun</span>
+          <span class="text-lg">☀️</span>
+          <span class="text-slate-400 w-24 text-right">--° / --°</span>
+        </li>
+      </ul>
+    </section>
+
+    
+    <p id="status-message" class="text-center text-xs text-slate-500 mt-4 hidden"></p>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
